@@ -23,6 +23,6 @@ int main(void)
 ```
 4. Компиляция: `avr-gcc -g -Wall -O1 -mmcu=atmega128 blink.c -o blink.elf` (-O1 используется потому что функция `_delay_ms` при сборке -O0 работает некорректно)
 5. Создадим файл to_trace с единственной строчкой `+ PORTA.PORT`. 
-6. Запуск SimulAVR `simulavr -d atmega128 --cpufrequency 16000000 -f blink.elf -c vcd:to_trace:trace_result -m 5000000000` (-m задает время работы симулятора в наносекундах)
+6. Запуск SimulAVR `simulavr -d atmega128 --cpufrequency 16000000 -f blink.elf -c vcd:to_trace:trace_result -m 5000000000` (-m задает время работы симулятора в наносекундах). Возможно перед запуском может потребоваться выполнить `export LD_LIBRARY_PATH=/usr/local/lib/`
 7. Результат в GTKWave: `gtkwave trace_result`
 ![GTKWave](http://144.r.photoshare.ru/01445/00dc9682316564f352a73ffa787a49282f5a80aa.jpg)
